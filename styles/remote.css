@@ -1,0 +1,135 @@
+/* ============================================
+   Remote Control Focus Styles
+   ============================================ */
+
+/* Focus indicator for remote control */
+.remote-focus {
+    outline: 4px solid var(--accent-primary) !important;
+    outline-offset: 4px;
+    transform: scale(1.08) !important;
+    z-index: 50 !important;
+    position: relative;
+}
+
+/* Channel card focus */
+.channel-card.remote-focus {
+    box-shadow: 0 0 0 4px var(--accent-primary), var(--shadow-lg) !important;
+}
+
+/* Category item focus */
+.category-item.remote-focus {
+    background-color: var(--accent-primary) !important;
+    color: var(--text-primary) !important;
+    transform: translateX(8px) scale(1.05) !important;
+}
+
+/* Sidebar button focus */
+.sidebar-btn.remote-focus {
+    background-color: var(--accent-primary) !important;
+    transform: translateX(8px) scale(1.05) !important;
+}
+
+/* Input focus */
+#search-input.remote-focus,
+#country-filter.remote-focus {
+    box-shadow: 0 0 0 4px var(--accent-primary) !important;
+    background-color: var(--bg-tertiary) !important;
+}
+
+/* Sidebar toggle button focus */
+#sidebar-toggle.remote-focus {
+    background-color: var(--accent-primary) !important;
+    transform: scale(1.1) !important;
+}
+
+/* Player controls focus */
+.control-btn.remote-focus {
+    background-color: var(--accent-primary) !important;
+    transform: scale(1.2) !important;
+}
+
+/* Back button focus */
+#back-btn.remote-focus {
+    background-color: var(--accent-primary) !important;
+    transform: scale(1.1) !important;
+}
+
+/* Favorite toggle focus */
+#favorite-toggle.remote-focus {
+    background-color: var(--accent-primary) !important;
+    transform: scale(1.2) !important;
+}
+
+/* Sidebar channel item focus */
+.sidebar-channel-item.remote-focus {
+    background-color: var(--accent-primary) !important;
+    transform: translateX(4px) scale(1.02) !important;
+}
+
+/* Smooth transitions for focus */
+.channel-card,
+.category-item,
+.sidebar-btn,
+.sidebar-channel-item,
+.control-btn,
+#sidebar-toggle,
+#back-btn,
+#favorite-toggle {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Player overlay visibility control */
+#player-overlay.visible {
+    opacity: 1 !important;
+    pointer-events: all !important;
+}
+
+/* Remove default focus outline */
+*:focus {
+    outline: none;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible:not(.remote-focus) {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Disable mouse hover effects when using remote */
+body.remote-control .channel-card:hover:not(.remote-focus),
+body.remote-control .category-item:hover:not(.remote-focus),
+body.remote-control .sidebar-btn:hover:not(.remote-focus) {
+    transform: none !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* Remote control cursor hide */
+body.remote-control {
+    cursor: none;
+}
+
+/* Focus ring animation */
+@keyframes focus-pulse {
+    0%, 100% {
+        outline-offset: 4px;
+    }
+    50% {
+        outline-offset: 6px;
+    }
+}
+
+.remote-focus {
+    animation: focus-pulse 1.5s ease-in-out infinite;
+}
+
+/* Responsive focus indicators */
+@media (max-width: 768px) {
+    .remote-focus {
+        outline-width: 3px;
+        outline-offset: 3px;
+    }
+
+    .channel-card.remote-focus {
+        transform: scale(1.05) !important;
+    }
+}

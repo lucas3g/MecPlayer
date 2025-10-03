@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:iptv-org.github.io)",
+      "Bash(ares-package:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

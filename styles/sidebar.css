@@ -1,0 +1,218 @@
+/* ============================================
+   MecPlayer - Sidebar Styles
+   ============================================ */
+
+.channel-sidebar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 100%;
+    background-color: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(20px);
+    transform: translateX(100%);
+    transition: transform var(--transition-slow);
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.channel-sidebar.open {
+    transform: translateX(0);
+}
+
+/* ============================================
+   Sidebar Header
+   ============================================ */
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-lg) var(--spacing-md);
+    border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.sidebar-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.close-btn {
+    width: 40px;
+    height: 40px;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-base);
+}
+
+.close-btn:hover {
+    background-color: var(--accent-primary);
+    transform: rotate(90deg);
+}
+
+/* ============================================
+   Sidebar Channel List
+   ============================================ */
+
+.sidebar-channels {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--spacing-sm);
+}
+
+.sidebar-channel-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    margin-bottom: var(--spacing-xs);
+}
+
+.sidebar-channel-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.sidebar-channel-item.active {
+    background-color: var(--accent-primary);
+}
+
+.sidebar-channel-item:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Sidebar Channel Logo */
+.sidebar-channel-logo {
+    width: 60px;
+    height: 40px;
+    object-fit: contain;
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-xs);
+    flex-shrink: 0;
+}
+
+.sidebar-channel-placeholder {
+    width: 60px;
+    height: 40px;
+    background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+}
+
+/* Sidebar Channel Info */
+.sidebar-channel-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-channel-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+
+.sidebar-channel-meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Favorite indicator in sidebar */
+.sidebar-channel-favorite {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   Sidebar Sections
+   ============================================ */
+
+.sidebar-section {
+    margin-bottom: var(--spacing-md);
+}
+
+.sidebar-section-title {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ============================================
+   Empty Sidebar State
+   ============================================ */
+
+.sidebar-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.sidebar-empty-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.sidebar-empty-text {
+    font-size: 0.875rem;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 1280px) {
+    .channel-sidebar {
+        width: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    .channel-sidebar {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .sidebar-header {
+        padding: var(--spacing-md);
+    }
+
+    .sidebar-channel-logo,
+    .sidebar-channel-placeholder {
+        width: 50px;
+        height: 35px;
+    }
+}

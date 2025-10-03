@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MecPlayer - IPTV</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/login.css">
+    <link rel="stylesheet" href="styles/grid.css">
+    <link rel="stylesheet" href="styles/player.css">
+    <link rel="stylesheet" href="styles/sidebar.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/remote.css">
+
+    <!-- External Libraries -->
+    <script src="webOSTV.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <h1 class="login-logo">MecPlayer</h1>
+            <div class="mac-address-box">
+                <p class="mac-label">MAC Address da TV</p>
+                <p id="mac-address" class="mac-address">Carregando...</p>
+            </div>
+            <button id="login-btn" class="login-btn" disabled>
+                Acessar
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Carregando canais...</p>
+    </div>
+
+    <!-- Main Container -->
+    <div id="app" class="app-container" style="display: none;">
+
+        <!-- Grid View -->
+        <div id="grid-view" class="grid-view">
+            <!-- Sidebar -->
+            <aside class="categories-sidebar">
+                <div class="sidebar-header">
+                    <h1 class="sidebar-logo">MecPlayer</h1>
+                </div>
+
+                <div class="sidebar-content">
+                    <!-- Search -->
+                    <div class="sidebar-search">
+                        <input
+                            type="text"
+                            id="search-input"
+                            class="search-input"
+                            placeholder="🔍 Buscar..."
+                        >
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="sidebar-actions">
+                        <button id="favorites-btn" class="sidebar-btn" title="Favoritos">
+                            ⭐ Favoritos
+                        </button>
+                        <button id="history-btn" class="sidebar-btn" title="Histórico">
+                            🕒 Histórico
+                        </button>
+                    </div>
+
+                    <!-- Country Filter -->
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-section-title">País</h3>
+                        <select id="country-filter" class="sidebar-select">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-section-title">Categorias</h3>
+                        <div id="category-list" class="category-list">
+                            <!-- Categories will be populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Top Bar -->
+                <div class="top-bar">
+                    <button id="sidebar-toggle" class="sidebar-toggle-btn">☰</button>
+                    <div class="top-bar-info">
+                        <span id="channel-count">0 canais</span>
+                    </div>
+                </div>
+
+                <!-- Channel Grid -->
+                <div id="channels-container" class="channels-grid">
+                    <!-- Channels will be populated dynamically -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Player View -->
+        <div id="player-view" class="player-view" style="display: none;">
+            <!-- Video Element -->
+            <video id="video-player" class="video-player"></video>
+
+            <!-- Player Overlay -->
+            <div id="player-overlay" class="player-overlay">
+                <!-- Top Bar -->
+                <div class="player-topbar">
+                    <button id="back-btn" class="back-btn">
+                        ← Voltar
+                    </button>
+                    <div class="channel-info">
+                        <h2 id="current-channel-name">Canal</h2>
+                        <p id="current-channel-meta">País • Categoria</p>
+                    </div>
+                    <button id="favorite-toggle" class="icon-btn">
+                        ☆
+                    </button>
+                </div>
+
+                <!-- Bottom Controls -->
+                <div class="player-controls">
+                    <div class="control-bar">
+                        <button id="play-pause-btn" class="control-btn">⏸</button>
+                        <span id="player-status">Reproduzindo</span>
+                        <span id="quality-badge" class="quality-badge">HD</span>
+                    </div>
+                </div>
+
+                <!-- Channel Sidebar -->
+                <div id="channel-sidebar" class="channel-sidebar">
+                    <div class="sidebar-header">
+                        <h3>Canais</h3>
+                        <button id="close-sidebar-btn" class="close-btn">✕</button>
+                    </div>
+                    <div id="sidebar-channels" class="sidebar-channels">
+                        <!-- Mini channel list will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Toggle Button -->
+            <button id="toggle-sidebar-btn" class="toggle-sidebar-btn">
+                ☰
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/remote.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
